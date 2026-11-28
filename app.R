@@ -94,12 +94,12 @@ ui <- page_sidebar(
     p(class = "sidebar-intro", "Choose a phone/study behaviour, a study outcome, and the phone-management groups you want to compare."),
     selectInput(
       "x_variable", "Compare the outcome with",
-      choices = predictor_labels,
+      choices = setNames(names(predictor_labels), unname(predictor_labels)),
       selected = "checking"
     ),
     selectInput(
       "outcome_variable", "Study outcome",
-      choices = outcome_labels,
+      choices = setNames(names(outcome_labels), unname(outcome_labels)),
       selected = "productivity"
     ),
     checkboxGroupInput(
